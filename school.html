@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid" style=" background-color: #18314F; color: white;">
+        <br>
+        <div class="row">            
+            <div class="col-sm-1"></div>
+            <div class="col-sm-1"><img src="logo.jpg" width="100%"></div>
+            
+            <div class="col-sm-4" style="padding-left: 25px;">
+                 <h3>SCHOOL ADDMISSION</h3>
+                 <p>APPLICATION FORM | ACADEMIC YEAR 2027</p>
+            </div>
+            <div class="col-sm-5"></div>
+        </div>
+       <br>
+    </div>
+
+    <br><br><br>
+
+    <div class="container">
+        <form action="insert.php" method="POST">
+        <div class="row">
+            <diV class="col-sm-8">
+                
+                <label class="label-name">School name</label>
+                <input type="text" class="cxr" name="scl_name">
+                    
+                
+            </diV>
+            <diV class="col-sm-4">
+                <label class="label-name">Application / Refernce No.</label>
+                <input type="text" class="cxr" name="ref_no">
+            </diV>
+        </div>
+
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>Addmission Information</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label class="label-name">Grade / Class applying for</label>
+                <input type="text" class="cxr" name="grade">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Proposed year of admission</label>
+                <input type="text" class="cxr" name="year_of_addmi">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Date of application</label>
+                <input type="text" class="cxr" name="appli_date">
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <input class="form-check-input" type="radio" name="admission_type" value="New">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">New admission</label>
+            </div>
+            <div class="col-sm-4">
+                <input class="form-check-input" type="radio" name="admission_type" value="Transfer">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Transfer admission</label>
+            </div>
+            <div class="col-sm-4">
+                <input class="form-check-input" type="radio" name="admission_type" value="Other">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Other</label>
+            </div>
+        </div>
+
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>Student Information</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">  
+            <div class="col-sm-12">
+                <label class="label-name">Student full name (as per birth certificate)</label>
+                <input type="text" class="cxr" name="full_name">  
+            </div>          
+                    
+        </div>
+
+        <br>
+
+         <div class="row">
+            <diV class="col-sm-8">
+                
+                <label class="label-name">Name with initials</label>
+                <input type="text" class="cxr" name="name_w_initials">
+                    
+                
+            </diV>
+            <diV class="col-sm-4">
+                <label class="label-name">Date of birth (DD/MM/YYYY)</label>
+                <input type="text" class="cxr" name="b_day">
+            </diV>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label class="label-name">Birth certificate number</label>
+                <input type="text" class="cxr" name="b_cert_no">
+            </div>
+            <div class="col-sm-1">
+                
+                
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Gender</label><br><br>
+                <input class="form-check-input" type="radio" value="Male" name="gender">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Male</label><br>
+                <input class="form-check-input" type="radio" value="Female" name="gender">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Female</label>
+
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label class="label-name">Nationality</label>
+                <input type="text" class="cxr" name="nationality">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Mother tongue </label>
+                <input type="text" class="cxr" name="m_tongue">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Student ID (if any)</label>
+                <input type="text" class="cxr" name="st_id">
+            </div>
+        </div>
+
+        <br>
+        
+        <div class="row">  
+            <div class="col-sm-12">
+                <label class="label-name">Residential address</label>
+                <input type="text" class="cxr" name="res_addr">  
+            </div>          
+                    
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label class="label-name">City / Town </label>
+                <input type="text" class="cxr" name="city">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">District</label>
+                <input type="text" class="cxr" name="district">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Postal code</label>
+                <input type="text" class="cxr" name="post_c">
+            </div>
+        </div>
+        
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>Previous School (if applicable)</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <diV class="col-sm-8">
+                
+                <label class="label-name">Name of previous school </label>
+                <input type="text" class="cxr" name="prev_scl_name">
+                    
+                
+            </diV>
+            <diV class="col-sm-4">
+                <label class="label-name">Last grade completed</label>
+                <input type="text" class="cxr" name="lst_grade">
+            </diV>
+        </div>
+
+        <br>
+
+        <div class="row">  
+            <div class="col-sm-12">
+                <label class="label-name">Reason for transfer / admission</label>
+                <input type="text" class="cxr" name="reason_tr">  
+            </div>          
+                    
+        </div>
+
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>Parent / Guardian Details</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <label class="label-name">Parent / guardian 1 - full name</label>
+                <input type="text" class="cxr" name="p1_name">
+            </div>
+            <div class="col-sm-6">
+                <label class="label-name">Relationship to student</label>
+                <input type="text" class="cxr" name="p1_rel">
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <label class="label-name">Parent / guardian 2 - mobile number</label>
+                <input type="text" class="cxr" name="p2_number">
+            </div>
+            <div class="col-sm-6">
+                <label class="label-name">Parent / guardian 2 - email address</label>
+                <input type="text" class="cxr" name="p2_email">
+            </div>
+        </div>
+        <br><br>
+
+         <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b> Emergency Contact </b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <label class="label-name">Contact person name</label>
+                <input type="text" class="cxr" name="em_name">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Relationship</label>
+                <input type="text" class="cxr" name="em_rel">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Contact number</label>
+                <input type="text" class="cxr" name="em_num">
+            </div>
+        </div>
+
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b> Supporting Documents Checklist </b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_birth_cert" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Birth certificate copy</label>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_leaving_cert" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Previous school leaving certificate</label>
+            </div>
+        </div><br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_proof_residence" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Proof of residence</label>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_parent_id" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Parent / guardian identity document</label>
+            </div>
+        </div><br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_photo" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Student photograph</label>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-check-input" type="checkbox" name="doc_other" value="1">
+                <label class="form-check-label" style="font-size: 12px; color: grey; padding-left: 10px;">Other :</label>
+                <input type="text" class="cxr" name="doc_other_text">
+            </div>
+        </div>
+        
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>Parent / Guardian Declaration</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-9">
+                <p style="font-size: 14px; text-align: justify;">
+                    I confirm that the information provided in this application is true and accurate to the best of my
+                    knowledge. I understand that the school may verify the submitted information and supporting
+                    documents for admission processing. I acknowledge that admission is subject to school approval
+                </p>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-8">
+                <label class="label-name">Name of parent / legal guardian</label>
+                <input type="text" class="cxr" name="legal_gur_name">
+            </div>
+            <div class="col-sm-4">
+                <label class="label-name">Signature</label>
+                <input type="text" class="cxr" name="sign">
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-5">
+                <label class="label-name">Date (DD/MM/YYYY)</label>
+                <input type="text" class="cxr" name="f_date">
+            </div>
+        <div>
+        
+        <br><br>
+
+        <div class="row">
+            <div class="hdr">
+                <div class="col-sm-12"><b>For School Office Use Only</b></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <label class="label-name">Application received by</label>
+                <input type="text" class="cxr" name="received_by">
+            </div>
+            <div class="col-sm-6">
+                <label class="label-name">Received date</label>
+                <input type="text" class="cxr" name="received_date">
+            </div>
+        </div>
+
+        <br><br>
+
+        <div class="row">
+            <div class="col-sm-9">
+
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-danger" type="submit">
+                    <a href="home.html" style="text-decoration: none; color: white;">Go Back</a>
+                </button>
+                <button class="btn btn-success" type="submit">Submit</button>
+            </div>
+        </div>
+
+        <br><br>
+        </form>
+    </div> 
+    
+
+</body>
+</html>    
