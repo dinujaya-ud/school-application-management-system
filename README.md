@@ -1,103 +1,153 @@
-# SAMS — School Admissions Management System
+# SAMS | School Admissions Management System
 
-SAMS is a PHP and MySQL web application for collecting school admission applications and reviewing them through role-based dashboards. Families can complete an online admission form; staff can review applications and update their status; a super admin can manage dashboard users.
+A web based school admissions portal built with PHP, MySQL, HTML, CSS, and JavaScript. SAMS lets families submit admission applications and gives school staff role based dashboards to review applications, follow their status, and manage system users.
 
-> **Project scope:** This repository implements school admissions. It does not currently implement job listings, job search, or recruitment features. Dashboard data is loaded from MySQL when a dashboard page is requested; the project does not implement live push updates or automatic polling.
+> **Dashboard updates:** The dashboard reads application totals, statuses, recent submissions, and user records from MySQL when the page loads. Refreshing the dashboard retrieves the latest saved data, so changes appear on the next refresh. The current code does not continuously update an already open page using polling, WebSockets, or server sent events.
+
+## Screenshots
+
+Screenshots are cropped to show the application only, without browser address bars or Windows taskbars.
+
+### Landing page
+
+![SAMS landing page](screenshots/landing-page.png)
+
+### Login
+
+![SAMS login page](screenshots/login.png)
+
+### Super admin dashboard
+
+The dashboard shows total applications, approved, pending, and returned counts, recent submissions, and a status overview.
+
+![Super admin dashboard overview](screenshots/super-admin-dashboard.png)
+
+### Application review
+
+Admins and super admins can inspect application rows and approve or return pending applications.
+
+![Super admin application review](screenshots/super-admin-applications.png)
+
+### User management
+
+The super admin can add user accounts with a selected role and delete accounts from the users table.
+
+![Super admin user management](screenshots/super-admin-users.png)
+
+### User dashboard
+
+Users can view application names, grades, statuses, cities, and open application details. The user dashboard has no controls to create accounts or change application statuses.
+
+![User dashboard](screenshots/user-dashboard.png)
+
+### Application details
+
+Selecting **View** opens the selected admission record in a readable details table.
+
+![Application details page](screenshots/application-details.png)
 
 ## Features
 
-- Public landing page with links to the admission form and staff login.
-- Admission form covering student, guardian, emergency-contact, previous-school, and supporting-document checklist details.
-- Application submissions stored in MySQL with a default `pending` status.
-- Login with PHP sessions, hashed password verification, and role-based routing.
-- Separate `user`, `admin`, and `super admin` dashboards.
-- Dashboard totals, status counts, recent applications, and application detail views.
-- Admin and super-admin actions to approve or return pending applications.
-- Super-admin interface for creating and deleting user accounts.
+- Public landing page with links to the admission application form and staff login.
+- Admission form for student details, admission information, parent or guardian contacts, emergency contact, and a supporting document checklist.
+- New applications saved to MySQL with the default status `pending`.
+- Login with PHP sessions and role based routing for `user`, `admin`, and `super admin`.
+- Dashboard counts, recent applications, application listing, and application detail view.
+- Admin and super admin application review actions: approve or return pending applications.
+- Super admin user management: create and delete accounts.
+- Dashboard data is refreshed from the database when the page is reloaded.
 
-## Security features in the dashboard flow
+## Security in the current dashboard flow
 
-- **Session-based dashboard access:** Dashboard pages call `session_start()` and check for a logged-in `user_id` before displaying the dashboard. A request without the expected session is redirected to `login.php`.
-- **Role checks:** `user-dashboard.php`, `admin-dashboard.php`, and `super-dashboard.php` each check the session role and redirect when it does not match the dashboard's required role. Copying or pasting a dashboard URL alone does not create an authenticated session or satisfy the role check.
-- **Password hashing:** Login verifies passwords with PHP's `password_verify()`. Accounts created through the super-admin user form are stored using `password_hash()` rather than storing the submitted password as plain text.
-- **Prepared SQL statements and bound parameters:** The login username lookup, dashboard application status updates, and super-admin user insert/delete operations use prepared statements with bound parameters. This helps prevent SQL injection through those parameterized values.
-- **Cache-control headers:** Dashboard responses send no-cache headers to discourage browsers from displaying a cached dashboard after navigation.
+- **Session checks:** `user-dashboard.php`, `admin-dashboard.php`, and `super-dashboard.php` start a PHP session and require a logged in `user_id`. Requests without the expected session are redirected to `login.php`.
+- **Role checks:** Each dashboard checks the session role required for that page. A copied dashboard URL by itself does not grant access; the visitor must also have an authenticated session with the matching role.
+- **Password verification and hashing:** Login checks submitted passwords with `password_verify()`. The super admin account creation form stores passwords with PHP `password_hash()`.
+- **Prepared statements and bound parameters:** The login username lookup, application status updates, and super admin user insert/delete actions use prepared SQL statements and bound parameters to help prevent SQL injection through those values.
+- **No cache headers:** Dashboard pages send no cache headers to discourage browsers from reusing old dashboard content after navigation.
 
-These protections describe the implemented login and dashboard flow. They do not mean the whole application has been security audited or that every database query and output is protected in the same way. `view.php` is intentionally a direct application detail page in this project and does not require a dashboard session.
+These describe safeguards present in the code, not a complete security audit. The `view.php` detail page is intentionally available directly by application ID in this project and does not require the dashboard session.
 
 ## Technology
 
-- PHP 8.x (the included SQL export was generated with PHP 8.2)
+- PHP 8.x
 - MySQL or MariaDB
-- HTML, CSS, and JavaScript
-- Bootstrap styling (local `bootstrap.min.css` and a Bootstrap 5.3.3 CDN reference in the application form)
-- XAMPP is the intended local development environment
+- HTML, CSS, JavaScript
+- Bootstrap CSS (local `bootstrap.min.css`; `school.html` also references Bootstrap 5.3.3 from jsDelivr)
+- XAMPP for local development
 
-## Project files
+## Project structure
 
-| File | Purpose |
+| File | Responsibility |
 | --- | --- |
-| `home.html` | Public SAMS landing page |
-| `school.html` | School admission application form |
-| `insert.php` | Accepts the form POST and inserts an application |
-| `login.php` | Login form, password verification, and role-based session routing |
-| `user-dashboard.php` | Session- and user-role-checked dashboard and application list |
-| `admin-dashboard.php` | Session- and admin-role-checked dashboard and application review actions |
-| `super-dashboard.php` | Session- and super-admin-role-checked dashboard and user controls |
-| `view.php` | Displays application details by record ID |
-| `school_db.sql` | `school_db` schema and sample application rows |
-| `sams_auth.sql` | `sams_auth` schema and sample user rows |
-| `bootstrap.min.css` | Locally included Bootstrap CSS asset |
-| `style.css` | Styles for the admission form |
-| `logo.jpg` | Project logo used by the application form |
-| `.gitignore` | Ignores the `.idea/` IDE directory |
+| `home.html` | Public landing page |
+| `school.html` | Admission application form |
+| `insert.php` | Receives the form POST and inserts the application |
+| `login.php` | Login, password verification, and role based routing |
+| `user-dashboard.php` | Read only application dashboard for the `user` role |
+| `admin-dashboard.php` | Admin application dashboard and review actions |
+| `super-dashboard.php` | Super admin dashboard, review actions, and account management |
+| `view.php` | Displays details for an application record |
+| `school_db.sql` | Creates `school_db` and the `school_applications` table; includes sample rows |
+| `sams_auth.sql` | Creates `sams_auth` and the `users` table; includes sample accounts with password hashes |
+| `bootstrap.min.css` | Local Bootstrap CSS file |
+| `style.css` | Admission form styles |
+| `logo.jpg` | Logo asset used on the admission form |
+| `.gitignore` | Excludes the `.idea/` directory from Git |
 
-## Run locally with XAMPP
+## Requirements
 
-1. Install and start **Apache** and **MySQL** in the XAMPP Control Panel.
-2. Place the project in XAMPP's web root, for example `C:\xampp\htdocs\project2.0`.
-3. Open phpMyAdmin and import `school_db.sql` and `sams_auth.sql` as separate database imports. The dumps create the `school_db` and `sams_auth` databases and include sample records.
-4. Check the database connection settings in the PHP files. The current project expects MySQL on `localhost`, username `root`, and a blank password. Update the connection settings if your local MySQL credentials differ.
-5. Open [http://localhost/project2.0/home.html](http://localhost/project2.0/home.html) in a browser.
-6. Choose **Apply now** to submit a test application, or **Login** to access a dashboard.
+- XAMPP or another PHP and MySQL/MariaDB environment
+- PHP with `mysqli` and PDO MySQL support enabled
+- A modern web browser
+- Internet access for external assets referenced by the pages, including Google Fonts, Font Awesome, and the Bootstrap CDN reference in `school.html`
 
-The SQL export includes example user rows with password hashes, but the source does not document their plaintext passwords. For local testing, use an account whose password you know or replace the seed accounts with credentials you control. The super-admin dashboard can create accounts after signing in as a super admin.
+## Local installation with XAMPP
+
+1. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+2. Place the project folder in the XAMPP web root, for example `C:\xampp\htdocs\project2.0`.
+3. Open phpMyAdmin and import `school_db.sql` and `sams_auth.sql`. Each dump creates its named database and includes sample records.
+4. Review the connection settings in the PHP files. The current project uses MySQL at `localhost` with username `root` and a blank password. Change the settings if your local MySQL installation uses different credentials.
+5. Visit [http://localhost/project2.0/home.html](http://localhost/project2.0/home.html).
+6. Choose **Apply now** to submit an application, or **Login** to open the appropriate dashboard.
+
+The authentication SQL dump contains sample user names and password hashes, but the project does not document the corresponding plaintext passwords. Use credentials you already know or replace the seed accounts with accounts you control. A super admin can create additional accounts from the **Users** section after signing in.
 
 ## Application flow
 
 ```text
-home.html → school.html → insert.php → school_db.school_applications
-                                  ↓
-login.php → session and role check → user/admin/super-admin dashboard
-                                      ├─ review applications
-                                      └─ super admin manages sams_auth.users
+home.html
+  ├── Login → login.php → session and role check → role dashboard
+  │                                              ├── user: view applications
+  │                                              ├── admin: review applications
+  │                                              └── super admin: review + manage users
+  └── Apply now → school.html → insert.php → school_db.school_applications
 
-Dashboards → view.php?id=... → application details
+Application list → View → view.php?id=<application_id>
 ```
 
 ## Database overview
 
-### `school_db.school_applications`
+### `school_db`
 
-Stores admission, student, guardian, emergency-contact, document-checklist, and office-use fields. New rows default to `pending`; dashboards can change the status to `approved` or `returned`.
+The `school_applications` table stores the admission form fields, document checklist flags, creation timestamp, and `application_status`. New rows default to `pending`; review actions set the status to `approved` or `returned`.
 
-### `sams_auth.users`
+### `sams_auth`
 
-Stores a unique username, password hash, role (`user`, `admin`, or `super admin`), and account creation time. The super-admin account form hashes passwords with PHP's `password_hash()` function.
+The `users` table stores unique usernames, password hashes, roles (`user`, `admin`, or `super admin`), and account creation timestamps.
 
-## Current limitations
+## Known scope and limitations
 
-- The application is a school-admissions system, not a job-search system.
-- Dashboard figures are retrieved from the database on page load. There is no WebSocket, server-sent event, or polling implementation for live updates.
-- The reports panels are interface placeholders; their forms do not persist reports or uploaded files.
-- The admission form has a document checklist, but does not upload document files.
-- Database credentials are written directly in PHP and use the default XAMPP root account. For deployment, configure a dedicated database user and keep credentials outside source code.
-- The supplied SQL files contain sample records. Use a clean database or remove sample rows before real use.
+- SAMS manages school admissions; it is not a job search or recruitment platform.
+- Dashboard data is refreshed on page load or browser refresh. It does not live update continuously while the page remains open.
+- The Reports sections are interface placeholders; their forms do not currently save reports or upload attachments.
+- The admission form includes a supporting documents checklist, but does not upload document files.
+- Database connection values are embedded in the PHP source and use the default XAMPP root account. Configure a least privilege database user and keep deployment secrets out of source code.
+- The SQL dumps include sample data. Use a clean database or remove demonstration records before real use.
 
-## Before deploying
+## Production readiness
 
-The current security measures provide useful safeguards for a local/demo application. Before using the system with real student or family data, review and strengthen input validation, output escaping, CSRF protection for state-changing forms, session cookie settings, database credentials, HTTPS, backups, and privacy practices. Keep PHP, MySQL/MariaDB, and any external assets up to date.
+Before handling real student or family information, review input validation, HTML output escaping, CSRF protection for state changing forms, session cookie settings, database privileges, HTTPS, backups, and privacy requirements. Keep PHP and MySQL/MariaDB updated and test the role checks with separate accounts for each dashboard role.
 
 ## License
 
-No license file is included. Contact the project owner before redistributing or reusing the code.
+No license file is included. Ask the project owner before redistributing or reusing this code.
